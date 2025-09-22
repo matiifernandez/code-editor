@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Editor - Mati Gaijin dev</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <div class="container row">
+      <div class="brand">
+        <div class="logo"></div>
+        <div class="title">Code Editor - Live in the Browser</div>
+      </div>
+      <div class="row">
+        <button class="btn secondary" id="saveBtn" title="Save work locally"><span>Save</span></button>
+        <button class="btn secondary" id="loadBtn" title="Load work file"><span>Load</span></button>
+        <input type="file" name="" id="openFile" accept="application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="card stack panel">
+      <h2>Task / Assignment</h2>
+      <textarea id="assignment" class="text" placeholder="Write a task description here..."></textarea>
+      <div class="stack">
+        <label for="testArea">Validation test (JavaScript Only - optional)</label>
+        <textarea id="testArea" class="text"
+          placeholder="Write simple test to append after the student's code to check the solution."></textarea>
+      </div>
+      <div class="muted space">
+        Tip: <span class="kbd">Cmd</span> + <span class="kbd">S</span> to save, <span class="kbd">Cmd</span> + <span
+          class="kbd">Return</span> to run.
+      </div>
+    </aside>
+    <section class="stack" id="web-only">
+      <div id="webEditors" class="stack panel card">
+        <div class="row">
+          <h2>HTML / CSS / JS </h2>
+          <div class="row">
+            <button class="btn ok" id="runWeb">Run</button>
+            <button class="btn secondary" id="openPreview">Open preview in a new tab</button>
+          </div>
+        </div>
+        <div class="tabs" id="webTabs" role="tablist" aria-label="web editors">
+          <button class="tab active" role="tab" aria-selected="true" tabindex="0" data-pane="html">HTML</button>
+          <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-pane="css">CSS</button>
+          <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-pane="js">JavaScript</button>
+        </div>
+        <div class="editor-wrap" data-pane="html">
+          <div id="ed_html" class="editor"></div>
+        </div>
+        <div class="editor-wrap" data-pane="css" hidden>
+          <div id="ed_css" class="editor"></div>
+        </div>
+        <div class="editor-wrap" data-pane="js" hidden>
+          <div id="ed_js" class="editor"></div>
+        </div>
+        <div class="stack">
+          <h3>Preview</h3>
+          <iframe id="preview" class="preview" sandbox="allow-modals allow-same-origin allow-scripts"></iframe>
+        </div>
+      </div>
+    </section>
+    <aside class="stack card panel">
+      <h2>Output</h2>
+      <div class="out" id="output" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn warn" id="runTests">Run with tests</button>
+        <button class="btn secondary" id="clearOut">Clear log</button>
+      </div>
+      <h3>Notes</h3>
+      <ul class="muted">
+        <li>Everything runs in the browser inside a sandbox.</li>
+        <li>You can save your work as a JSON file and restore it later on.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <div class="footer">&copy; 2025 - Mati gaijin dev - all rights reserved </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
